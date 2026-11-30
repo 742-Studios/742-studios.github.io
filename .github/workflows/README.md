@@ -1,6 +1,6 @@
 # GitHub Actions Workflows
 
-This directory contains automated workflows for the Next.js Boilerplate project.
+This directory contains the GitHub Actions workflows for this project.
 
 ---
 
