@@ -9,7 +9,6 @@ import {
 } from "@/lib/analytics";
 import { contactFormProvider, isContactFormEnabled } from "@/lib/contact-form";
 import { privacyContactEmail } from "@/lib/privacy";
-import { isUpsellEnabled } from "@/lib/upsell";
 
 /**
  * Bump this whenever the substance of the notice changes — a new processor, a
@@ -57,10 +56,10 @@ Section.displayName = "Section";
  * Privacy notice.
  *
  * Everything here is derived from configuration rather than asserted: the
- * analytics section reads `lib/analytics.ts`, the purchase section reads
- * `lib/upsell.ts`. A deployment with analytics switched off genuinely collects
- * nothing, and this page says so instead of describing collection that is not
- * happening.
+ * analytics section reads `lib/analytics.ts` and the contact form section
+ * reads `lib/contact-form.ts`. A deployment with analytics switched off
+ * genuinely collects nothing, and this page says so instead of describing
+ * collection that is not happening.
  *
  * Article 13 of the UK GDPR requires this information to be available at the
  * point data is collected, which is why the footer links it from every page.
@@ -211,31 +210,6 @@ const Privacy = () => {
                 order to send the page back to you.
               </p>
             </Section>
-
-            {isUpsellEnabled ? (
-              <Section id="purchases" title="If you buy NextStarter Pro">
-                <p>
-                  Checkout is handled entirely by Polar, which acts as the
-                  merchant of record for the sale. You leave this site to pay,
-                  and the details you enter — your name, email address, billing
-                  country and payment details — go to Polar, not to us. Payment
-                  card details never reach this site.
-                </p>
-                <p>
-                  Polar processes that information as a controller in its own
-                  right for the purposes of taking payment, issuing invoices and
-                  meeting its tax obligations, and its own privacy notice
-                  governs it. We receive the order and the email address
-                  associated with it so we can grant repository access and
-                  provide support.
-                </p>
-                <p>
-                  The confirmation page you land on after paying is a static
-                  page. It reads nothing from the address bar, so no order
-                  identifier is ever passed on to analytics.
-                </p>
-              </Section>
-            ) : null}
 
             {isContactFormEnabled ? (
               <Section id="contact-form" title="If you use the contact form">

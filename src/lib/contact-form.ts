@@ -5,7 +5,7 @@
  * receive submissions. The form posts straight from the browser to a hosted
  * form service, which emails the enquiry on.
  *
- * Like analytics and the upsell, this is opt-in: with no endpoint set, the
+ * Like analytics, this is opt-in: with no endpoint set, the
  * form validates but sends nothing, says so, and points to the email address
  * instead — and `/privacy` says the form collects nothing.
  */

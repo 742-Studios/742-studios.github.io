@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Marketing site for 742 Studios. It is built on the NextStarter template (Next.js 16 App Router, React 19, Tailwind v4, shadcn/ui "new-york", Radix, next-themes). A lot of the code and CI still has template leftovers: NextStarter env values in `playwright.yml`, upsell config in `src/lib/upsell.ts`, and the `pnpm-workspace.yaml` comments.
+Marketing site for 742 Studios. It is built on the NextStarter template (Next.js 16 App Router, React 19, Tailwind v4, shadcn/ui "new-york", Radix, next-themes). Some template leftovers remain, such as the `pnpm-workspace.yaml` comments.
 
 ## Commands
 
@@ -29,7 +29,6 @@ pnpm doctor                   # react-doctor scan (see .claude/skills/react-doct
 - **Everything is configured through env vars** (`.env.example`). `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SITE_NAME` and `NEXT_PUBLIC_SITE_META_DESCRIPTION` drive metadata, JSON-LD, the OG image, the sitemap and the home `<h1>`. Tests assert against them too.
 - **Optional features turn on when their env var is set; nothing is on by default:**
   - Analytics: `src/instrumentation-client.ts` initializes PostHog only when `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` is set. It runs in cookieless mode with autocapture and session recording off. Each option is a deliberate privacy decision.
-  - Upsell: `src/lib/upsell.ts` turns on when `NEXT_PUBLIC_PRO_URL` is set.
 - **`/privacy` is generated from the live config.** `src/app/privacy/page.tsx` reads `src/lib/analytics.ts` (enabled flag, host, EU/US region) and `src/lib/privacy.ts`, so the notice always matches what the SDK actually does. If you change analytics behaviour, change it in `lib/analytics.ts` or `instrumentation-client.ts` and keep the privacy page consistent. Don't hand-write the claims.
 - **JSON-LD:** always serialize with `jsonLd()` from `src/lib/schema.ts`, never `JSON.stringify`, because it HTML-escapes the payload. The schemas are injected in `src/app/layout.tsx`.
 - **Site URL:** use `siteUrl` (trailing slash stripped) or `metadataBaseUrl` (falls back safely) from `src/lib/utils.ts`. Don't read `NEXT_PUBLIC_SITE_URL` directly.
