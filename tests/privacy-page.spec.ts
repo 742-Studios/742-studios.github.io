@@ -3,9 +3,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 /**
- * Unlike /pro and /thanks, the privacy notice is never gated — a site always
- * has a privacy position, even when that position is "this deployment collects
- * nothing". So these specs never skip.
+ * The privacy notice is never gated — a site always has a privacy position,
+ * even when that position is "this deployment collects nothing". So these
+ * specs never skip.
  */
 const analyticsEnabled = Boolean(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN);
 
@@ -59,8 +59,8 @@ test.describe("Privacy page", () => {
       `Privacy | ${process.env.NEXT_PUBLIC_SITE_NAME}`
     );
 
-    // The opposite of /thanks: a privacy notice people cannot find is not a
-    // notice, so it must stay crawlable.
+    // A privacy notice people cannot find is not a notice, so it must stay
+    // crawlable.
     const robotsMeta = await page
       .locator('meta[name="robots"]')
       .getAttribute("content");
@@ -103,7 +103,8 @@ test.describe("Privacy page does not have accessiblity issues", () => {
     const darkModeClass = await page.locator("html").getAttribute("class");
     expect(darkModeClass).toContain("dark");
 
-    // Same tooltip race as the other page scans — see thanks-page.spec.ts.
+    // Same tooltip race as the home page scan — see
+    // home-page-metadata-accessibility.spec.ts.
     await themeToggle.first().blur();
     await expect(page.getByRole("tooltip")).toHaveCount(0);
 
